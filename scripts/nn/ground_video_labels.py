@@ -250,7 +250,10 @@ def run(frames_fn, t_of, a, out):
             rows.append(dict(name=name, frame=i, video_s=round(t_of(i), 3), kind="positive", track=tid, x0=round(x0, 1), y0=round(y0, 1),
                              x1=round(x1, 1), y1=round(y1, 1), long_side_px=round(max(x1 - x0, y1 - y0), 1), blob_px=c[4], contrast=round(c[5], 1), clutter_near=round(c[6], 3)))
             if len(crops) < 4000:
-                crops.append((i, f, (x0, y0, x1, y1)))
+                # keep only the patch the QA sheet draws, not the whole frame: 4000 full frames is 28 GB
+                cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, max(48, 1.6 * max(x1 - x0, y1 - y0))
+                ax, ay = int(max(0, cx - r)), int(max(0, cy - r))
+                crops.append((i, f[ay:int(cy + r), ax:int(cx + r)].copy(), (x0 - ax, y0 - ay, x1 - ax, y1 - ay)))
             if i >= max(want):
                 break
     n_pos = len(rows)
