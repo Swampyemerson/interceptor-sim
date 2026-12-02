@@ -743,3 +743,12 @@ First assembly of the printed avionics pod. The four brass thread inserts for th
 **So what:** The printed parts are not scrap: a hand drill brings them to the corrected depths. The M3 inserts to buy are 4 mm long or shorter, not the 5.7 mm I listed, and the rear release screw is 8 mm, not 10. No insert has been set in a corrected hole yet, so the fix is drawn and measured in the files, not proven on a part.
 
 *Evidence: hardware/avionics_pod/README.md (revision 7 section); hardware/avionics_pod/pod.py insert_pocket_check; tests/test_avionics_pod_analysis.py*
+
+
+## 2026-11-21
+
+The interceptor is assembled with the new pod and nose camera mount, and both aircraft were weighed with their batteries: interceptor 930 g, target 620 g. The builder reports the mount is sturdy. The interceptor came out 130 g over the old parts estimate and 20 g under the 950 g ceiling the design was sized for. Knowing the target's weight also turns its 15 November full-throttle climb into a thrust reading: at least 0.79 kg per motor on a sagging, half-used pack, against the 1.5 kg assumed for a fresh one.
+
+**So what:** On paper the interceptor has about 6.5 times its weight in thrust on a fresh pack, about 3.4 times on a tired one, and hovers for nearly 8 minutes, down from 10. Two things in the photos need attention before it flies: the GPS and compass unit sits on the lid directly over the Pi, and the radio receiver hangs loose by its wires near the propellers. The mount's stiffness is still a hand check; the tap test is owed.
+
+*Evidence: docs/airframe_numbers.md §1; scripts/airframe_numbers.py --auw 930; runs/target_flight6_20261115/README.md; builder's photos and scale readings 2026-11-21 (not in the repo)*

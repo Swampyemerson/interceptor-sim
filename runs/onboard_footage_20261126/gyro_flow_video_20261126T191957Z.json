@@ -1,0 +1,16 @@
+{
+ "video": "video_20261126T191957Z",
+ "frames_used": 5939,
+ "frames": 5942,
+ "gyro_hz": 47.6,
+ "lag_s": 0.52,
+ "corr_yaw": -0.982,
+ "corr_pitch": 0.991,
+ "f_px_from_yaw": -1125.3,
+ "f_px_from_pitch": 1148.8,
+ "gyro_rms_rad_s": [
+  0.407,
+  0.342
+ ],
+ "tilt_assumed_deg": 19.0
+}

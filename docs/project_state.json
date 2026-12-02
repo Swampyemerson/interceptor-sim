@@ -3,7 +3,7 @@
   "artifact_url": "https://claude.ai/code/artifact/eb5e40d1-c12a-4b87-bca0-589ad5af96fc",
   "mbse_artifact_url": "https://claude.ai/code/artifact/c9a7a726-04ce-46d1-8102-9f61cb8f6e78",
   "project": "interceptor-sim — coded-dash counter-UAS interceptor",
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "updated_by": "Builder rulings: tag on the back, letter-size print; close-range stop rule wanted, not built; battery gauge is the fault",
   "goal": {
     "mission": "An imprecise cued interceptor hits a moving target flying >=9 m/s (20 mph), outdoors, camera-only terminal, no datalink after launch. Ruled engagement: chase-only pursuit IS the flying default (ADR-0103/0105/0118 - the Gazebo cross-check passed, median 0.343 m); the coded dash + stock pro-nav remain selectable as-flown legacy paths. AprilTag flies the first kills (also sanctioned for calibration/training-labels); the markerless seeker is the end-state and never reads the tag.",
@@ -666,6 +666,12 @@
   ],
   "plain_log": [
     {
+      "date": "2026-12-02",
+      "text": "Every frame of the interceptor's nose-camera videos from 26 November was pulled and tied to both flight logs. The target is labelled in 1,842 frames while flying and 118 on the grass; 8,933 frames from a flight with no target are kept as empty. The 15 November ground video was relabelled at every frame: 4,459 frames against 484 before. All of it is close range: no target under 32 pixels, the two aircraft 1 to 9 m apart. Three things came out of the cross-check. The video's clock runs 0.5 s early against the log. The picture's shift against the gyro puts the nose camera's view at about 80 degrees across, where the only camera file the flight code has is the simulator's 100. And three of the seven videos are black: the lens was covered for the first three flights, including one target pass.",
+      "so_what": "There is now real footage of our own target to train and test on, but none at the range where the seeker struggles. The labels on the moving-camera footage were proposed by a public detector and checked by eye on a sample, so they lean towards easy views. The camera needs its checkerboard calibration before any range number from it is used, and nothing stops a flight with the lens covered.",
+      "evidence": "runs/onboard_footage_20261126/README.md; runs/own_target_dense_20261202/README.md; runs/onboard_footage_20261126/dataset_summary.json"
+    },
+    {
       "date": "2026-11-26",
       "text": "The hand-over mode was extended to take the camera (tag detector, height held until the chase is on tag decodes, a pull-away required unless contact is asked for), and then flown in the fast sim before any real flight: rear-facing tag, the measured GPS errors, three target motions, three speed limits. On a straight 2 mph target at a 1.5 m/s limit it acquired the tag and pulled away in 24 of 24 runs with at least 1.7 m to spare. At a 0.9 m/s limit it never closed. On the backyard loop it almost never pulled away. Across the grid there were 35 contacts in 864 runs with the pull-away switched on, 33 by one route: the tag slides out of the bottom of the picture at about 2 m, the pull-away needs fresh decodes, and the chase carries on blind for 2 s. Starting level with or below the target gave no contacts in 432 runs.",
       "so_what": "The pull-away cannot be trusted alone yet. That gap in the flight code is open: the edit to close it was stopped by the model's safety filter and was not retried. For a first tag flight the sim says: target on a long straight leg flying away, 1.5 m/s limit, start 10 to 20 m behind and level or below, the 0.35 m tag. The sim ranks; it does not model the tag filling the picture or a wandering GPS.",
@@ -730,12 +736,6 @@
       "text": "Bench check of the assembled interceptor, on battery, disarmed. The Pi was saving the Pixhawk's log over USB: a 108 second file opened with 93 data streams and about half a second missing, all while QGroundControl was connecting. The camera recorded 60 frames a second with none dropped, but the picture is upside down with the aircraft level: the nose camera is mounted connector-up. Asked to make the recorder robust, I pulled the Pixhawk cable in software: the old recorder crashed and was restarted, which in flight would also have stopped the video. Rewritten: a lost cable is handled in place, the video keeps running through it, a video that dies is restarted, and the recorder no longer takes the serial cable the flight program steers through.",
       "so_what": "For the compass calibration: unplug the USB from the Pi, calibrate, plug it back, then run the one-line check and wait for GO (38 s on the bench). Still untested: a real arming, a cable pulled by hand, and the battery current sensor, which reads zero with the motors stopped. The video recorder now flips the picture; the flight program's camera reader does not yet, and must before any camera-guided flight.",
       "evidence": "runs/recorder_fault_test_20261122/ (scripts, outputs, stats, frames); docs/fc_logging_without_sd.md; tests/test_ulog_stream_recorder.py (27 tests); commits 2b20557, 758d74e"
-    },
-    {
-      "date": "2026-11-21",
-      "text": "The interceptor is assembled with the new pod and nose camera mount, and both aircraft were weighed with their batteries: interceptor 930 g, target 620 g. The builder reports the mount is sturdy. The interceptor came out 130 g over the old parts estimate and 20 g under the 950 g ceiling the design was sized for. Knowing the target's weight also turns its 15 November full-throttle climb into a thrust reading: at least 0.79 kg per motor on a sagging, half-used pack, against the 1.5 kg assumed for a fresh one.",
-      "so_what": "On paper the interceptor has about 6.5 times its weight in thrust on a fresh pack, about 3.4 times on a tired one, and hovers for nearly 8 minutes, down from 10. Two things in the photos need attention before it flies: the GPS and compass unit sits on the lid directly over the Pi, and the radio receiver hangs loose by its wires near the propellers. The mount's stiffness is still a hand check; the tap test is owed.",
-      "evidence": "docs/airframe_numbers.md §1; scripts/airframe_numbers.py --auw 930; runs/target_flight6_20261115/README.md; builder's photos and scale readings 2026-11-21 (not in the repo)"
     }
   ],
   "narrative": {

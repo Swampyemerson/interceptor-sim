@@ -1,0 +1,72 @@
+{
+ "black_frames_left_out": {
+  "video_20261126T190315Z": 840,
+  "video_20261126T190531Z": 1829
+ },
+ "counts": {
+  "target_flying": 1842,
+  "target_on_ground": 118,
+  "empty": 7652,
+  "empty_detector_fired": 1281
+ },
+ "by_video": {
+  "video_20261126T191957Z": {
+   "target_flying": 1181
+  },
+  "video_20261126T193053Z": {
+   "target_flying": 661
+  },
+  "video_20261126T193327Z": {
+   "target_on_ground": 118
+  },
+  "video_20261126T200714Z": {
+   "empty": 7652,
+   "empty_detector_fired": 1281
+  }
+ },
+ "label_from": {
+  "guided": 292,
+  "track": 1668
+ },
+ "long_side_px_bins": {
+  "under_32": 0,
+  "32_to_64": 0,
+  "64_to_128": 1036,
+  "128_to_256": 613,
+  "256_up": 193
+ },
+ "cut_by_edge": 60,
+ "size_vs_gps_range": {
+  "frames": 1782,
+  "focal_px_assumed": 1140.0,
+  "apparent_span_m_p10_p50_p90": [
+   0.32,
+   0.55,
+   0.73
+  ],
+  "range_from_box_over_gps_range_p10_p50_p90": [
+   0.75,
+   1.0,
+   1.73
+  ],
+  "gps_range_m_p10_p50_p90": [
+   2.6,
+   4.4,
+   8.4
+  ],
+  "corr_log_size_log_range": -0.62
+ },
+ "own_motion_on_positives": {
+  "speed_ms_p50_p90_max": [
+   0.4,
+   0.8,
+   1.1
+  ],
+  "turn_dps_p50_p90_max": [
+   11.0,
+   50.0,
+   146.0
+  ],
+  "own_armed_frames": 1615
+ }
+}

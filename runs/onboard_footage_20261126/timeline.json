@@ -1,0 +1,196 @@
+{
+ "target_logs": [
+  {
+   "log": "target_log01",
+   "utc_start": 1795720604.8,
+   "utc_end": 1795720656.4,
+   "arm_events_utc": [
+    [
+     1795720617.1,
+     1
+    ],
+    [
+     1795720621.6,
+     0
+    ]
+   ],
+   "fixes": 259
+  },
+  {
+   "log": "target_log02",
+   "utc_start": 1795720656.8,
+   "utc_end": 1795721288.6,
+   "arm_events_utc": [
+    [
+     1795720656.6,
+     1
+    ],
+    [
+     1795720896.3,
+     0
+    ]
+   ],
+   "fixes": 3160
+  },
+  {
+   "log": "target_log04",
+   "utc_start": 1795721290.4,
+   "utc_end": 1795721416.6,
+   "arm_events_utc": [
+    [
+     1795721290.3,
+     1
+    ],
+    [
+     1795721295.9,
+     0
+    ]
+   ],
+   "fixes": 632
+  },
+  {
+   "log": "target_log05",
+   "utc_start": 1795721416.8,
+   "utc_end": 1795721944.4,
+   "arm_events_utc": [
+    [
+     1795721416.8,
+     1
+    ],
+    [
+     1795721535.8,
+     0
+    ]
+   ],
+   "fixes": 2639
+  },
+  {
+   "log": "target_log07",
+   "utc_start": 1795725649.8,
+   "utc_end": 1795725948.6,
+   "arm_events_utc": [],
+   "fixes": 1495
+  }
+ ],
+ "videos": [
+  {
+   "video": "video_20261126T190315Z",
+   "utc_start": 1795719796.6,
+   "utc_end": 1795719810.7,
+   "frames": 840,
+   "interceptor_log": "runs/interceptor_flight_20261126/fc_20261126T190151Z_flight.ulg",
+   "target": [],
+   "interceptor_log_utc": [
+    1795719713.6,
+    1795719810.6
+   ],
+   "boot_to_utc_s": 1795719624.733
+  },
+  {
+   "video": "video_20261126T190531Z",
+   "utc_start": 1795719931.9,
+   "utc_end": 1795719962.6,
+   "frames": 1829,
+   "interceptor_log": "runs/interceptor_flight_20261126/fc_20261126T190331Z_flight.ulg",
+   "target": [],
+   "interceptor_log_utc": [
+    1795719814.3,
+    1795719962.3
+   ],
+   "boot_to_utc_s": 1795719624.741
+  },
+  {
+   "video": "video_20261126T191846Z",
+   "utc_start": 1795720726.5,
+   "utc_end": 1795720773.3,
+   "frames": 2784,
+   "interceptor_log": "runs/interceptor_flight_20261126/fc_20261126T191603Z_flight.ulg",
+   "target": [
+    {
+     "log": "target_log02",
+     "fixes_in_video": 234,
+     "speed_max_ms": 1.62,
+     "alt_span_m": 2.0
+    }
+   ],
+   "interceptor_log_utc": [
+    1795720566.3,
+    1795720773.3
+   ],
+   "boot_to_utc_s": 1795719624.764
+  },
+  {
+   "video": "video_20261126T191957Z",
+   "utc_start": 1795720797.5,
+   "utc_end": 1795720897.3,
+   "frames": 5943,
+   "interceptor_log": "runs/interceptor_flight_20261126/fc_20261126T191934Z_flight.ulg",
+   "target": [
+    {
+     "log": "target_log02",
+     "fixes_in_video": 499,
+     "speed_max_ms": 1.54,
+     "alt_span_m": 3.2
+    }
+   ],
+   "interceptor_log_utc": [
+    1795720776.8,
+    1795720896.8
+   ],
+   "boot_to_utc_s": 1795719624.782
+  },
+  {
+   "video": "video_20261126T193053Z",
+   "utc_start": 1795721453.5,
+   "utc_end": 1795721516.3,
+   "frames": 3743,
+   "interceptor_log": "runs/interceptor_flight_20261126/fc_20261126T192138Z_flight.ulg",
+   "target": [
+    {
+     "log": "target_log05",
+     "fixes_in_video": 314,
+     "speed_max_ms": 1.63,
+     "alt_span_m": 1.6
+    }
+   ],
+   "interceptor_log_utc": [
+    1795720900.6,
+    1795721515.6
+   ],
+   "boot_to_utc_s": 1795719624.784
+  },
+  {
+   "video": "video_20261126T193327Z",
+   "utc_start": 1795721607.5,
+   "utc_end": 1795721641.4,
+   "frames": 2021,
+   "interceptor_log": "runs/interceptor_flight_late_20261126/fc_20261126T193157Z_flight.ulg",
+   "target": [
+    {
+     "log": "target_log05",
+     "fixes_in_video": 170,
+     "speed_max_ms": 0.09,
+     "alt_span_m": 2.9
+    }
+   ],
+   "interceptor_log_utc": [
+    1795721519.8,
+    1795721640.8
+   ],
+   "boot_to_utc_s": 1795719624.799
+  },
+  {
+   "video": "video_20261126T200714Z",
+   "utc_start": 1795723635.7,
+   "utc_end": 1795723785.7,
+   "frames": 8933,
+   "interceptor_log": "runs/interceptor_flight_late_20261126/fc_20261126T200229Z_flight.ulg",
+   "target": [],
+   "interceptor_log_utc": [
+    1795723351.5,
+    1795723785.6
+   ],
+   "boot_to_utc_s": 1795722724.528
+  }
+ ]
+}
