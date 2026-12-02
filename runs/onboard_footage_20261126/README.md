@@ -117,3 +117,20 @@ detector box), `frames_meta.csv` (log cross-reference for all 26,093 frames),
 `tracks.csv`, `labels_all.csv`, `target_log*_track.npz`, `dataset/`.
 Order to rerun: `timeline.py`, `gyro_flow.py VIDEO`, `project.py`, `detector_pass.py` (GPU venv),
 `label_tracks.py`, `guided_fill.py`, `build_dataset.py`.
+
+## Do the existing detectors work on this footage? (written 2026-12-02 BEFORE running)
+
+Builder's question. Models: `v8n-color-640` (the one staged for the Hailo), `v8n-color-1280`,
+`n-color`, `n-mono` (grey input), and the simulator-trained seeker `drone_finetuned_quad_v2`.
+Tool `scripts/nn/eval_own_target.py`, full frame, confidence 0.25, hit = overlap 0.3 or better.
+Frames: all 1,842 flying-target frames; every fourth empty frame of the 20:07 flight (2,234).
+
+- **Prediction:** `v8n-color-640` recall 0.7 to 0.9 (the targets are bigger than on 15 November,
+  where it scored 0.69), and it fires on 30 to 70% of empty frames (63% on 15 November).
+  The simulator-trained seeker: under 0.3 recall.
+- **"Working" means both:** recall 0.9 or better AND false fires on 5% of empty frames or fewer.
+- **If recall is high and false fires are high:** the detector sees the target but cannot be
+  trusted to steer; the fix is training on our own empty frames, which now exist.
+- **If recall is under 0.6 at this size:** the detector does not transfer even at close range.
+- **Bias to carry into any reading:** the labelled frames are the ones a larger detector of
+  the same family found. Recall here is an upper bound, possibly a loose one.
