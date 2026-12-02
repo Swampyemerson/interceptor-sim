@@ -540,7 +540,7 @@
   <div id="titleblock">
     <div class="cell"><span class="lbl">Project</span><span class="v">INTERCEPTOR-SIM</span></div>
     <div class="cell"><span class="lbl">Doc</span><span class="v">STATUS BOARD</span></div>
-    <div class="cell"><span class="lbl">Rev</span><span class="v"><!-- REV:BEGIN -->d64d1b0<!-- REV:END --></span></div>
+    <div class="cell"><span class="lbl">Rev</span><span class="v"><!-- REV:BEGIN -->615fddc<!-- REV:END --></span></div>
     <div class="cell"><span class="lbl">State date</span><span class="v" id="tb-date">&mdash;</span></div>
     <div class="cell"><span class="lbl">Sheet</span><span class="v">1 / 4</span></div>
     <div class="cell"><span class="lbl">Status count</span><span class="v" id="tb-counts">&mdash;</span></div>
@@ -1564,9 +1564,9 @@
  "plain_log": [
   {
    "date": "2026-12-02",
-   "text": "Every frame of the interceptor's nose-camera videos from 26 November was pulled and tied to both flight logs. The target is labelled in 1,842 frames while flying and 118 on the grass; 8,933 frames from a flight with no target are kept as empty. The 15 November ground video was relabelled at every frame: 4,459 frames against 484 before. All of it is close range: no target under 32 pixels, the two aircraft 1 to 9 m apart. Three things came out of the cross-check. The video's clock runs 0.5 s early against the log. The picture's shift against the gyro puts the nose camera's view at about 80 degrees across, where the only camera file the flight code has is the simulator's 100. And three of the seven videos are black: the lens was covered for the first three flights, including one target pass.",
-   "so_what": "There is now real footage of our own target to train and test on, but none at the range where the seeker struggles. The labels on the moving-camera footage were proposed by a public detector and checked by eye on a sample, so they lean towards easy views. The camera needs its checkerboard calibration before any range number from it is used, and nothing stops a flight with the lens covered.",
-   "evidence": "runs/onboard_footage_20261126/README.md; runs/own_target_dense_20261202/README.md; runs/onboard_footage_20261126/dataset_summary.json"
+   "text": "Every frame of the interceptor's nose-camera videos from 26 November was pulled and tied to both flight logs. The target is labelled in 1,842 frames while flying and 118 on the grass; 8,933 frames from a flight with no target are kept as empty. The 15 November ground video was relabelled at every frame: 4,459 frames against 484 before. All of it is close range: no target under 32 pixels, the two aircraft 1 to 9 m apart. Three things came out of the cross-check. The video's clock runs 0.5 s early against the log. The picture's shift against the gyro puts the nose camera's view at about 80 degrees across, where the only camera file the flight code has is the simulator's 100. And three of the seven videos are black: the lens was covered for the first three flights, including one target pass. Tested on the 1,842 flying-target frames, the detector staged for the Hailo found the target in 45% and fired on 59% of empty frames; the simulator-trained seeker found it in one frame.",
+   "so_what": "No detector we have works on our own target from the interceptor's own camera, even at 1 to 9 m: the bar was 90% found and 5% false. There is now footage to train one on, but none at the range where the seeker struggles, and the moving-camera labels were proposed by a public detector, so they lean towards easy views. The camera needs its checkerboard calibration before any range number from it is used. The builder declined a pre-flight check for a covered lens.",
+   "evidence": "runs/onboard_footage_20261126/README.md; runs/own_target_dense_20261202/README.md; runs/onboard_footage_20261126/dataset_summary.json; runs/onboard_footage_20261126/existing_detectors.json"
   },
   {
    "date": "2026-11-26",

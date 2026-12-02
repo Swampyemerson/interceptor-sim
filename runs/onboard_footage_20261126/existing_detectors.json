@@ -1,0 +1,79 @@
+{
+ "data": "data/own_target/onboard_20261126/eval_view",
+ "conf": 0.25,
+ "iou": 0.3,
+ "positives": 1842,
+ "negatives": 2233,
+ "models": [
+  {
+   "model": "v8n-color-640.pt",
+   "imgsz": 640,
+   "gray": false,
+   "recall": 0.45,
+   "hits": 828,
+   "recall_by_long_side_px": {
+    "128_and_up": "167/806",
+    "64_to_128": "661/1036"
+   },
+   "extra_boxes_on_labelled_frames": 910,
+   "false_fire_frames": 1318,
+   "false_fire_rate": 0.59
+  },
+  {
+   "model": "v8n-color-1280.pt",
+   "imgsz": 1280,
+   "gray": false,
+   "recall": 0.487,
+   "hits": 897,
+   "recall_by_long_side_px": {
+    "128_and_up": "192/806",
+    "64_to_128": "705/1036"
+   },
+   "extra_boxes_on_labelled_frames": 1047,
+   "false_fire_frames": 1230,
+   "false_fire_rate": 0.551
+  },
+  {
+   "model": "n-color.pt",
+   "imgsz": 640,
+   "gray": false,
+   "recall": 0.205,
+   "hits": 377,
+   "recall_by_long_side_px": {
+    "128_and_up": "90/806",
+    "64_to_128": "287/1036"
+   },
+   "extra_boxes_on_labelled_frames": 545,
+   "false_fire_frames": 546,
+   "false_fire_rate": 0.245
+  },
+  {
+   "model": "n-mono.pt",
+   "imgsz": 640,
+   "gray": true,
+   "recall": 0.177,
+   "hits": 326,
+   "recall_by_long_side_px": {
+    "128_and_up": "105/806",
+    "64_to_128": "221/1036"
+   },
+   "extra_boxes_on_labelled_frames": 429,
+   "false_fire_frames": 257,
+   "false_fire_rate": 0.115
+  },
+  {
+   "model": "../drone_finetuned_quad_v2.pt",
+   "imgsz": 640,
+   "gray": false,
+   "recall": 0.001,
+   "hits": 1,
+   "recall_by_long_side_px": {
+    "128_and_up": "1/806",
+    "64_to_128": "0/1036"
+   },
+   "extra_boxes_on_labelled_frames": 1513,
+   "false_fire_frames": 491,
+   "false_fire_rate": 0.22
+  }
+ ]
+}

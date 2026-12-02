@@ -134,3 +134,34 @@ Frames: all 1,842 flying-target frames; every fourth empty frame of the 20:07 fl
 - **If recall is under 0.6 at this size:** the detector does not transfer even at close range.
 - **Bias to carry into any reading:** the labelled frames are the ones a larger detector of
   the same family found. Recall here is an upper bound, possibly a loose one.
+
+### RESULT (`existing_detectors.json`; 1,842 flying-target frames, 2,233 empty frames)
+
+| Model | Input | Targets found | 64 to 128 px | 128 px and up | Extra boxes on target frames | Empty frames fired on |
+|---|---|---|---|---|---|---|
+| `v8n-color-640` (staged for the Hailo) | 640 | **45%** (828) | 661/1036 | 167/806 | 910 | **59%** (1,318) |
+| `v8n-color-1280` | 1280 | 49% (897) | 705/1036 | 192/806 | 1,047 | 55% (1,230) |
+| `n-color` | 640 | 20% (377) | 287/1036 | 90/806 | 545 | 24% (546) |
+| `n-mono` (grey) | 640 | 18% (326) | 221/1036 | 105/806 | 429 | 12% (257) |
+| `drone_finetuned_quad_v2` (simulator-trained) | 640 | 0.1% (1) | 0/1036 | 1/806 | 1,513 | 22% (491) |
+
+**Against what was written first.**
+- `v8n-color-640` recall 0.7 to 0.9: **wrong.** It found 45%, lower than on 15 November (69%).
+- False fires 30 to 70%: held (59%).
+- Simulator-trained seeker under 0.3: held (one frame in 1,842).
+- **None is working by the bar set** (90% found, 5% false). The best is half the recall and
+  eleven times the false-fire rate.
+- By the "under 0.6" line: the public-data detectors do not carry over to our target from
+  the interceptor's own camera, even at close range.
+
+**What the size split says.** Every model does worse on the bigger, closer target: the best
+finds 68% at 64 to 128 px and 24% at 128 px and up. They were trained on small, distant
+drones. I have not checked whether shrinking the picture before detection recovers the
+close-range frames.
+
+**Not separated:** how much of the drop from 15 November is the moving camera, the cluttered
+low backgrounds (house, trees, fence) or the target's size. The 15 November frames were a
+static camera looking up at sky.
+
+**Remember the bias:** these frames are the ones a larger detector of the same family found,
+so the true recall on every frame the target is in is lower than these numbers.
