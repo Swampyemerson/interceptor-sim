@@ -540,7 +540,7 @@
   <div id="titleblock">
     <div class="cell"><span class="lbl">Project</span><span class="v">INTERCEPTOR-SIM</span></div>
     <div class="cell"><span class="lbl">Doc</span><span class="v">STATUS BOARD</span></div>
-    <div class="cell"><span class="lbl">Rev</span><span class="v"><!-- REV:BEGIN -->9cf0bbc<!-- REV:END --></span></div>
+    <div class="cell"><span class="lbl">Rev</span><span class="v"><!-- REV:BEGIN -->950b38b<!-- REV:END --></span></div>
     <div class="cell"><span class="lbl">State date</span><span class="v" id="tb-date">&mdash;</span></div>
     <div class="cell"><span class="lbl">Sheet</span><span class="v">1 / 4</span></div>
     <div class="cell"><span class="lbl">Status count</span><span class="v" id="tb-counts">&mdash;</span></div>
@@ -901,7 +901,7 @@
  "mbse_artifact_url": "https://claude.ai/code/artifact/c9a7a726-04ce-46d1-8102-9f61cb8f6e78",
  "project": "interceptor-sim — coded-dash counter-UAS interceptor",
  "updated": "2026-12-02",
- "updated_by": "Builder rulings: tag on the back, letter-size print; close-range stop rule wanted, not built; battery gauge is the fault",
+ "updated_by": "Own-target footage harvested and tied to the logs; close-range fine-tune passes its bar on a held-out flight",
  "goal": {
   "mission": "An imprecise cued interceptor hits a moving target flying >=9 m/s (20 mph), outdoors, camera-only terminal, no datalink after launch. Ruled engagement: chase-only pursuit IS the flying default (ADR-0103/0105/0118 - the Gazebo cross-check passed, median 0.343 m); the coded dash + stock pro-nav remain selectable as-flown legacy paths. AprilTag flies the first kills (also sanctioned for calibration/training-labels); the markerless seeker is the end-state and never reads the tag.",
   "success": "BINARY KILL (contact), confirmed by seeker video + phone slow-mo + both aircraft ULogs. NOT a measured <1 m CPA (RTK cut, 2026-07-15). Sim proxy metric: Pk@2.5 m proximity kill (ADR-0025).",
@@ -1564,6 +1564,12 @@
  "plain_log": [
   {
    "date": "2026-12-02",
+   "text": "The detector staged for the Hailo was trained further on our own footage and tested on flights it never saw. On the 26 November 19:30 flight it now finds the target in 96.5% of 661 frames, against 74% before, and fires on 3.5% of 3,099 empty frames from two other flights, against 59% and 28%. The bar written down first was 90% found and 5% false. What it still fires on is mostly one power-pole crossarm, then cars and a roof. The builder confirmed the 22 November onboard frames are empty, so they were used as empty frames.",
+   "so_what": "The network can learn our target at close range from about 3,600 frames in 20 minutes. This is not yet a working seeker: the test is the same yard and afternoon as the training, 3 to 9 m away, and there is still no footage at 10 m and beyond. The new weights are on the laptop only and have not been converted for the Hailo.",
+   "evidence": "runs/closerange_finetune_20261202/README.md; runs/closerange_finetune_20261202/test_by_source.json"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Every frame of the interceptor's nose-camera videos from 26 November was pulled and tied to both flight logs. The target is labelled in 1,842 frames while flying and 118 on the grass; 8,933 frames from a flight with no target are kept as empty. The 15 November ground video was relabelled at every frame: 4,459 frames against 484 before. All of it is close range: no target under 32 pixels, the two aircraft 1 to 9 m apart. Three things came out of the cross-check. The video's clock runs 0.5 s early against the log. The picture's shift against the gyro puts the nose camera's view at about 80 degrees across, where the only camera file the flight code has is the simulator's 100. And three of the seven videos are black: the lens was covered for the first three flights, including one target pass. Tested on the 1,842 flying-target frames, the detector staged for the Hailo found the target in 45% and fired on 59% of empty frames; the simulator-trained seeker found it in one frame.",
    "so_what": "No detector we have works on our own target from the interceptor's own camera, even at 1 to 9 m: the bar was 90% found and 5% false. There is now footage to train one on, but none at the range where the seeker struggles, and the moving-camera labels were proposed by a public detector, so they lean towards easy views. The camera needs its checkerboard calibration before any range number from it is used. The builder declined a pre-flight check for a covered lens.",
    "evidence": "runs/onboard_footage_20261126/README.md; runs/own_target_dense_20261202/README.md; runs/onboard_footage_20261126/dataset_summary.json; runs/onboard_footage_20261126/existing_detectors.json"
@@ -1627,12 +1633,6 @@
    "text": "First flight of the assembled interceptor, by hand, 81 seconds, under 1.6 m. The Pi recorder saw its first real arming and saved a clean log and 88 seconds of video. The builder reported an unstable flight that ended itself. The log says the aircraft followed its commands well (1.4 and 1.6 degrees of error). What went wrong: 3.5 seconds after takeoff the GPS position was lost, so it dropped to height-hold only and drifted; the estimator's position then ran away to 470 m while the aircraft stayed within 33 m, crossed the 457 m geofence and triggered a descent. Ground tests straight after found the cause: the GPS holds 6 to 7 satellites with the camera off and loses its fix within a second of the camera starting, at either picture size, with or without recording. Loading the processor alone barely matters.",
    "so_what": "The builder then wrapped the camera ribbon in foil and the same test held a 3D fix at 7 satellites with the camera recording. Not yet flown that way, and 7 satellites is still weak. Hover is now measured: 8.8 A, about 8 minutes on a 1500 mAh pack. The pack's capacity is now set on the board (1350 mAh). The avionics drain the pack unseen on the ground, about a quarter of it per hour by estimate: that pack was at 43% after one short flight.",
    "evidence": "runs/interceptor_flight_20261122/README.md (timeline, tracking, the camera on/off tests, power); the raw log is kept out of git because it holds GPS positions"
-  },
-  {
-   "date": "2026-11-22",
-   "text": "Bench check of the assembled interceptor, on battery, disarmed. The Pi was saving the Pixhawk's log over USB: a 108 second file opened with 93 data streams and about half a second missing, all while QGroundControl was connecting. The camera recorded 60 frames a second with none dropped, but the picture is upside down with the aircraft level: the nose camera is mounted connector-up. Asked to make the recorder robust, I pulled the Pixhawk cable in software: the old recorder crashed and was restarted, which in flight would also have stopped the video. Rewritten: a lost cable is handled in place, the video keeps running through it, a video that dies is restarted, and the recorder no longer takes the serial cable the flight program steers through.",
-   "so_what": "For the compass calibration: unplug the USB from the Pi, calibrate, plug it back, then run the one-line check and wait for GO (38 s on the bench). Still untested: a real arming, a cable pulled by hand, and the battery current sensor, which reads zero with the motors stopped. The video recorder now flips the picture; the flight program's camera reader does not yet, and must before any camera-guided flight.",
-   "evidence": "runs/recorder_fault_test_20261122/ (scripts, outputs, stats, frames); docs/fc_logging_without_sd.md; tests/test_ulog_stream_recorder.py (27 tests); commits 2b20557, 758d74e"
   }
  ],
  "narrative": {

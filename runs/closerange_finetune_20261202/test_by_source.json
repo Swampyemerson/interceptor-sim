@@ -1,0 +1,4 @@
+{
+ "v8n-color-640.pt": {"targets": 661, "found": 489, "recall": 0.74, "iou_median_when_found": 0.61, "empty_fired": {"20261126T200714Z": "1318/2233", "20261122T234739Z": "246/866"}},
+ "v8n-color-640-closerange-v1.pt": {"targets": 661, "found": 638, "recall": 0.965, "iou_median_when_found": 0.85, "empty_fired": {"20261126T200714Z": "106/2233", "20261122T234739Z": "2/866"}}
+}

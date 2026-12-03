@@ -752,3 +752,12 @@ The interceptor is assembled with the new pod and nose camera mount, and both ai
 **So what:** On paper the interceptor has about 6.5 times its weight in thrust on a fresh pack, about 3.4 times on a tired one, and hovers for nearly 8 minutes, down from 10. Two things in the photos need attention before it flies: the GPS and compass unit sits on the lid directly over the Pi, and the radio receiver hangs loose by its wires near the propellers. The mount's stiffness is still a hand check; the tap test is owed.
 
 *Evidence: docs/airframe_numbers.md §1; scripts/airframe_numbers.py --auw 930; runs/target_flight6_20261115/README.md; builder's photos and scale readings 2026-11-21 (not in the repo)*
+
+
+## 2026-11-22
+
+Bench check of the assembled interceptor, on battery, disarmed. The Pi was saving the Pixhawk's log over USB: a 108 second file opened with 93 data streams and about half a second missing, all while QGroundControl was connecting. The camera recorded 60 frames a second with none dropped, but the picture is upside down with the aircraft level: the nose camera is mounted connector-up. Asked to make the recorder robust, I pulled the Pixhawk cable in software: the old recorder crashed and was restarted, which in flight would also have stopped the video. Rewritten: a lost cable is handled in place, the video keeps running through it, a video that dies is restarted, and the recorder no longer takes the serial cable the flight program steers through.
+
+**So what:** For the compass calibration: unplug the USB from the Pi, calibrate, plug it back, then run the one-line check and wait for GO (38 s on the bench). Still untested: a real arming, a cable pulled by hand, and the battery current sensor, which reads zero with the motors stopped. The video recorder now flips the picture; the flight program's camera reader does not yet, and must before any camera-guided flight.
+
+*Evidence: runs/recorder_fault_test_20261122/ (scripts, outputs, stats, frames); docs/fc_logging_without_sd.md; tests/test_ulog_stream_recorder.py (27 tests); commits 2b20557, 758d74e*

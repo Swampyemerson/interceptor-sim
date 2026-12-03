@@ -1,0 +1,23 @@
+{
+ "data": "data/own_target/closerange_v1/test_view",
+ "conf": 0.25,
+ "iou": 0.3,
+ "positives": 661,
+ "negatives": 3099,
+ "models": [
+  {
+   "model": "v8n-color-640-closerange-v1.pt",
+   "imgsz": 640,
+   "gray": false,
+   "recall": 0.965,
+   "hits": 638,
+   "recall_by_long_side_px": {
+    "128_and_up": "103/104",
+    "64_to_128": "535/557"
+   },
+   "extra_boxes_on_labelled_frames": 0,
+   "false_fire_frames": 108,
+   "false_fire_rate": 0.035
+  }
+ ]
+}
